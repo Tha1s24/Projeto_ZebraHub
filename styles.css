@@ -1,0 +1,269 @@
+/* 1. Reset e Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif; /* Fontes limpas e legíveis */
+}
+
+body {
+    /* Aplica a imagem de fundo */
+    background-image: url('/assents/fundo-de-zebra.webp'); /* Certifique-se de que o caminho da imagem esteja correto */
+    background-attachment: fixed; /* O fundo não rola com o texto, dando um efeito moderno */
+    background-size: cover;
+    background-position: center;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 2. Camada de Leitura (Overlay) 
+   Criamos um efeito de "vidro" ou papel sobre o fundo para o conteúdo não sumir nas listras */
+main, .container, .quiz-container {
+    background: rgba(255, 255, 255, 0.92); /* Branco quase sólido para garantir contraste */
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    -webkit-backdrop-filter: blur(5px); /* Efeito de desfoque sutil no fundo para Safari */
+    backdrop-filter: blur(5px); /* Efeito de desfoque sutil no fundo */
+}
+
+/* 3. Estilização do Menu (Navegação) */
+header nav {
+    background-color: #000;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 20px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #555; /* Um cinza para o hover */
+}
+
+/* 4. Tipografia e Elementos de Destaque */
+h1, h2, h3 {
+    color: #000;
+    margin-bottom: 1.5rem;
+    border-left: 6px solid #000; /* Listra decorativa lateral */
+    padding-left: 15px;
+}
+
+p {
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #ddd;
+    margin: 30px 0;
+}
+
+/* 5. Estilo para o Quiz e Cards */
+.card, .journal-card, .card-pratico {
+    background: #fdfdfd;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efeito flutuante ao passar o mouse */
+}
+
+/* 6. Botões */
+button, .btn-quiz, .btn-opt {
+    background-color: #000;
+    color: #fff;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #444;
+}
+
+/* 7. Responsividade (Celular) */
+@media (max-width: 600px) {
+    main {
+        margin: 10px;
+        padding: 20px;
+    }
+    
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Estilo do Modal (Fundo escuro) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Fundo semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+/* Conteúdo da Janelinha */
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    animation: popup 0.3s ease-out; /* Animação de entrada */
+}
+
+@keyframes popup {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+#modal-icon { font-size: 3rem; display: block; margin-bottom: 10px; }
+#modal-title { border: none; padding: 0; margin-bottom: 10px; font-size: 1.5rem; }
+
+.hidden { display: none !important; }
+
+/* Estilização dos Mitos e Verdades (Tags Details) */
+details {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #000; /* Listra de zebra lateral */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+details[open] {
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+summary {
+    font-weight: bold;
+    list-style: none; /* Esconde a setinha padrão em alguns navegadores */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Adiciona um ícone de "+" que vira "x" quando abre */
+summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+details[open] summary::after {
+    transform: rotate(45deg); /* Vira um 'x' */
+}
+
+.content {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    line-height: 1.6;
+}
+
+/* Estilização da Foto no Diário */
+.foto-perfil {
+    float: right; /* Joga a imagem para a direita */
+    max-width: 200px; /* Reduzi o tamanho conforme solicitado */
+    width: 100%;
+    margin: 0 0 20px 20px; /* Espaço: 0 no topo, 0 na direita, 20px embaixo e 20px na esquerda (afasta o texto) */
+    border-radius: 15px; 
+    border: 4px solid #000; 
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.foto-perfil:hover {
+    transform: scale(1.05);
+}
+
+/* IMPORTANTE: Ajuste no container do artigo para o texto fluir corretamente */
+.diario-page article {
+    display: block; /* Mudamos de flex para block para permitir que o texto envolva a imagem */
+    overflow: auto; /* Garante que o container se ajuste ao tamanho da imagem */
+    text-align: justify; /* Opcional: deixa o texto alinhado, fica lindo com imagens laterais */
+}
+
+/* Ajuste para celular: centraliza a imagem novamente em telas pequenas */
+@media (max-width: 600px) {
+    .foto-perfil {
+        float: none;
+        display: block;
+        margin: 0 auto 20px auto;
+        max-width: 180px;
+    }
+}
+
+/* Estilização do Rodapé */
+footer {
+    background-color: #000; /* Fundo preto para combinar com as listras */
+    color: #fff;            /* Texto branco para contraste */
+    text-align: center;
+    padding: 25px 10px;     /* Espaçamento interno */
+    margin-top: 40px;       /* Empurra o rodapé para longe do conteúdo */
+    width: 100%;
+    font-size: 0.9rem;
+    border-top: 4px solid #555; /* Uma linha cinza para acabamento */
+}
+
+footer p {
+    margin: 0; /* Remove a margem padrão para não desalinhar */
+    letter-spacing: 1px;
+}
+
+/* Toque de mestre: Garante que o footer fique no pé da página 
+   mesmo em telas grandes com pouco texto */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* O corpo ocupa no mínimo 100% da altura da tela */
+}
+
+main {
+    flex: 1; /* Faz o conteúdo principal "esticar" e empurrar o footer para o fundo */
+}
+
+@media (max-width: 600px) {
+    footer {
+        font-size: 0.8rem;
+        padding: 20px 15px;
+    }
+}

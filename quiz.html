@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz ZebraHub | Mitos e Verdades</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+      <nav>
+        <div class="logo">Zebra<span>Hub</span></div>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+          <li><a href="info.html">O que é a SED?</a></li>
+          <li><a href="diario.html">Minha Vivência</a></li>
+          <li><a href="guia.html">Guia Prático</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="quiz-container">
+        <div id="quiz-header">
+            <h1>Desafio da Zebra</h1>
+            <p>Descubra o quanto você sabe sobre a SED.</p>
+        </div>
+
+        <div id="question-card" class="card">
+            <h2 id="question-text">Carregando pergunta...</h2>
+            <div class="options">
+                <button onclick="checkAnswer(true)" class="btn-opt">Verdade</button>
+                <button onclick="checkAnswer(false)" class="btn-opt">Mito</button>
+            </div>
+        </div>
+
+        <div id="result-card" class="card hidden">
+            <h2>Resultado Final</h2>
+            <p id="score-text"></p>
+            <p id="feedback-text"></p>
+            <button onclick="location.reload()" class="btn-restart">Tentar Novamente</button>
+        </div>
+
+        <div id="feedback-modal" class="modal hidden">
+    <div class="modal-content">
+        <span id="modal-icon"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-explanation"></p>
+        <button onclick="closeModal()">Continuar</button>
+    </div>
+</div>
+    </main>
+
+     <footer>
+      <p>&copy; 2026 ZebraHub - Criado por Thaís Vitória com foco e resiliência.</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
